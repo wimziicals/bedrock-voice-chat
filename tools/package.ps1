@@ -17,7 +17,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-if ($Version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$') {
+if ($Version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
     throw "Version '$Version' isn't valid. Use major.minor.patch with an optional suffix, e.g. 1.0.0-beta.5"
 }
 
