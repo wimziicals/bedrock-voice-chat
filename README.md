@@ -171,8 +171,9 @@ git tag v1.0.0-beta.5
 git push origin v1.0.0-beta.5
 ```
 
-Check the draft on the Releases page, edit the notes, then publish it. Versions with a
-suffix (like `-beta.5`) are marked as pre-releases.
+Check the draft on the Releases page, edit the notes, then publish it. Once published, it
+becomes the **Latest** release shown on the repo's home page, betas included. For a test build
+you don't want featured, tick **Set as a pre-release** on the draft before publishing.
 
 ### Project layout
 

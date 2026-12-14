@@ -1,7 +1,8 @@
 name: Release
 
 # Push a tag like v1.0.0-beta.5 to build the release zips and create a DRAFT GitHub release
-# with them. Review the draft, then publish it.
+# with them. Review the draft, then publish it: it becomes the Latest release, betas included.
+# Tick "Set as a pre-release" on the draft for a test build that shouldn't be featured.
 # Run it manually (Actions > Release > Run workflow) for a test build: the zips are uploaded
 # as a workflow artifact and no release is created.
 
@@ -76,10 +77,8 @@ jobs:
           TAG: ${{ github.ref_name }}
           VERSION: ${{ needs.build.outputs.version }}
         run: |
-          prerelease=""
-          case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
           gh release create "$TAG" dist/* \
             --repo "$GITHUB_REPOSITORY" \
             --title "Bedrock Voice Chat $VERSION" \
             --generate-notes \
-            --draft $prerelease
+            --draft
