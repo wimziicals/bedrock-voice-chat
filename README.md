@@ -157,7 +157,33 @@ the live memory explorer used for porting.
 ## Contributing
 
 Bug reports and pull requests are welcome. Please attach your `bedrockvoicechat.log` and
-your Minecraft version when you report a bug.
+your Minecraft version when you report a bug. Before you open a pull request, read
+[CONTRIBUTING.md](CONTRIBUTING.md): it covers the terms your contribution is accepted under.
+
+## License
+
+Copyright (C) 2026 Wimziicals
+
+Bedrock Voice Chat is free software under the
+[GNU General Public License v3.0](LICENSE). You can use, study, change and share it.
+If you distribute it, modified or not, you must:
+
+- release your complete source code under GPL-3.0 as well,
+- keep the copyright and license notices, and
+- say that you changed it, if you did.
+
+That means anything built from this code stays open source, including forks and "better"
+versions. This is a summary: the [LICENSE](LICENSE) text is what applies.
+
+### Using it in another client
+
+You can include Bedrock Voice Chat in a client that is itself released under GPL-3.0 (or
+a compatible license), as long as you follow the terms above.
+
+To include it in a closed-source client, or on terms other than GPL-3.0, you need written
+permission from the copyright holder. These permissions are granted case by case. Open an
+issue or contact [@wimziicals](https://github.com/wimziicals) to ask. Without that
+permission, GPL-3.0 is the only license you have.
 
 ## Credits
 
