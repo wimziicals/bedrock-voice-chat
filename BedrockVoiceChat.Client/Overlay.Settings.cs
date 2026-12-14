@@ -56,6 +56,7 @@ internal static unsafe partial class Overlay
                     case "vadthr": if (float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out float vt)) { _vadThreshold = vt; } break;
                     case "audio3d": if (int.TryParse(v, out int a3)) { _audio3d = a3; } break;
                     case "clickvol": if (int.TryParse(v, out int cv)) { _clickVol = cv; } break;
+                    case "faces": _faceDownloads = v == "1"; break;
                     case "guik": if (int.TryParse(v, out int gk)) { _guiScaleSetting = Math.Clamp(gk, 0, 4); } break;
                 }
             }
@@ -88,6 +89,7 @@ internal static unsafe partial class Overlay
             sb.Append("audio3d=").Append(_audio3d).Append('\n');
             sb.Append("clickvol=").Append(_clickVol).Append('\n');
             sb.Append("guik=").Append(_guiScaleSetting).Append('\n');
+            sb.Append("faces=").Append(_faceDownloads ? "1" : "0").Append('\n');
             File.WriteAllText(p, sb.ToString());
         }
         catch

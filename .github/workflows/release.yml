@@ -1,0 +1,85 @@
+name: Release
+
+# Push a tag like v1.0.0-beta.5 to build the release zips and create a DRAFT GitHub release
+# with them. Review the draft, then publish it.
+# Run it manually (Actions > Release > Run workflow) for a test build: the zips are uploaded
+# as a workflow artifact and no release is created.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version for a test build (no release is created)"
+        required: false
+        default: "0.0.0-dev"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Work out the version
+        id: version
+        shell: pwsh
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          $v = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME -replace '^v', '' } else { $env:INPUT_VERSION }
+          if (-not $v) { $v = '0.0.0-dev' }
+          if ($v -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$') { throw "Invalid version '$v'" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Build and package
+        shell: pwsh
+        run: ./tools/package.ps1 -Version '${{ steps.version.outputs.version }}' -OutDir dist
+
+      # Code signing goes here once the SignPath Foundation application is approved:
+      # upload the unsigned files with actions/upload-artifact, then run SignPath's
+      # signpath/github-action-submit-signing-request with the project and signing policy
+      # from the SignPath dashboard. Each signing request is approved manually in SignPath.
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bedrock-voice-chat-${{ steps.version.outputs.version }}
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bedrock-voice-chat-${{ needs.build.outputs.version }}
+          path: dist
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          prerelease=""
+          case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$TAG" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Bedrock Voice Chat $VERSION" \
+            --generate-notes \
+            --draft $prerelease

@@ -1,0 +1,42 @@
+// Version resource for BedrockVoiceChat.Loader.dll. build.bat passes the version numbers:
+//   BVC_V1..BVC_V4 (numeric file version) and BVC_VSTR (full version text, e.g. "1.0.0-beta.5").
+#include <winver.h>
+
+#ifndef BVC_V1
+#define BVC_V1 0
+#define BVC_V2 0
+#define BVC_V3 0
+#define BVC_V4 0
+#endif
+#ifndef BVC_VSTR
+#define BVC_VSTR "0.0.0-dev"
+#endif
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION BVC_V1, BVC_V2, BVC_V3, BVC_V4
+PRODUCTVERSION BVC_V1, BVC_V2, BVC_V3, BVC_V4
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Bedrock Voice Chat"
+            VALUE "FileDescription", "Bedrock Voice Chat loader"
+            VALUE "FileVersion", BVC_VSTR
+            VALUE "InternalName", "BedrockVoiceChat.Loader"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Wimziicals. Licensed under GPL-3.0."
+            VALUE "OriginalFilename", "BedrockVoiceChat.Loader.dll"
+            VALUE "ProductName", "Bedrock Voice Chat"
+            VALUE "ProductVersion", BVC_VSTR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

@@ -32,18 +32,21 @@ its own menu in game. Everyone who wants to talk needs it installed.
 
 ### Windows
 
-1. Download the latest zip from [Releases](https://github.com/wimziicals/bedrock-voice-chat/releases)
-   and extract the **whole** zip into one folder.
+1. Download `BedrockVoiceChat-<version>-Windows.zip` from
+   [Releases](https://github.com/wimziicals/bedrock-voice-chat/releases) and extract the
+   **whole** zip into one folder.
 2. Run `BedrockVoiceChat.Launcher.exe`. If Minecraft isn't running, the launcher offers to
    start it and loads voice chat once the game is up.
 3. In game, press **V** to open the menu.
 
-**"Windows protected your PC":** the files aren't code-signed, so SmartScreen may warn about
-them. Click **More info**, then **Run anyway**. The source is all here; build it yourself if
-you'd rather (see [Building from source](#building-from-source)).
+**"Windows protected your PC":** the files aren't code-signed yet (see
+[Code signing policy](#code-signing-policy)), so SmartScreen may warn about them. Click
+**More info**, then **Run anyway**. The source is all here; build it yourself if you'd
+rather (see [Building from source](#building-from-source)).
 
-**Antivirus warnings:** antivirus software often flags DLL injectors as suspicious.
-Compare the hash of your download with the release notes, or scan it on VirusTotal.
+**Antivirus warnings:** antivirus software often flags DLL injectors as suspicious. Every
+release is built from this repository by GitHub Actions and lists the SHA-256 hash of each
+file in `SHA256SUMS.txt`. Compare your download against it, or scan it on VirusTotal.
 
 ### Linux and other injectors
 
@@ -54,25 +57,31 @@ into Minecraft with any tool that can inject a DLL, and it loads
 This is how to use the mod on Linux setups that run the Windows client (for example
 BedrockOnLinux), or with an injector or client you already use:
 
-1. Keep `BedrockVoiceChat.Loader.dll` and `BedrockVoiceChat.Client.dll` in the **same folder**.
-2. Inject `BedrockVoiceChat.Loader.dll` into the Minecraft process.
-3. Press **V** in game.
+1. Download `BedrockVoiceChat-<version>-Linux.zip` from
+   [Releases](https://github.com/wimziicals/bedrock-voice-chat/releases).
+2. Keep `BedrockVoiceChat.Loader.dll` and `BedrockVoiceChat.Client.dll` in the **same folder**.
+3. Inject `BedrockVoiceChat.Loader.dll` into the Minecraft process.
+4. Press **V** in game.
+
+For BedrockOnLinux settings and troubleshooting, see [docs/linux.md](docs/linux.md).
 
 ## Using it
 
 | Key | Action |
 | --- | --- |
 | **V** | Open or close the menu |
-| Push-to-talk key | Talk, when push to talk is on (set it in Settings → Keys) |
+| **B** | Push to talk, when push to talk is on |
+| **M** | Mute |
+| **N** | Deafen |
 | **End** | Unload voice chat. Restart Minecraft to load it again |
 
-You can rebind every key in Settings. The menu has these pages:
+You can rebind every key in Settings → Keys. The menu has these pages:
 
 - **Players in voice range:** everyone near you, with their faces, who's speaking, and a
   volume slider for each player.
 - **Groups:** create a group, or join an existing one in the world you're in.
 - **Settings:** microphone and speaker devices, microphone test, gain, activation
-  threshold, noise suppression, echo cancellation, volumes, keys and GUI scale.
+  threshold, noise suppression, echo cancellation, volumes, GUI scale, privacy and keys.
 
 ## How it works
 
@@ -96,17 +105,31 @@ server, or anything else in the game.
 > Some servers forbid client modifications in their rules. Check before you play.
 > This project isn't a cheat and won't help you with one.
 
-### Privacy
+### Privacy policy
 
-- The relay receives your **display name** (your gamertag), your **position**, an ID for
-  the **world** you're in, and the **server address**. That's how it decides who can hear
-  whom. It keeps none of this on disk.
-- The relay forwards your voice only to the players who should hear it. It doesn't record
-  audio.
-- **Player faces:** your own face comes from your skin in game memory. Other players'
-  faces are downloaded from the third-party service `mc-api.io`, by gamertag.
-- Settings live in `%LOCALAPPDATA%\BedrockVoiceChat\`. The log file
-  `bedrockvoicechat.log` in the same folder helps with bug reports.
+Bedrock Voice Chat sends data over the network only to do what it's for: carry voice
+between players.
+
+**Sent to the voice relay** (the public relay by default, or the one you set in
+`relay.cfg`), inside the encrypted session:
+
+- your **display name** (your gamertag),
+- your **position** in the world,
+- an ID for the **world** you're in and the **server address**,
+- your **microphone audio**, while you're talking and not muted.
+
+The relay uses these only to decide who hears whom and to forward your voice to them. It
+doesn't record audio and doesn't store any of this data on disk. It's needed for voice
+chat to work at all, so the way to avoid sending it is to not run the mod, or to host your
+own relay (see [Self-hosting a relay](#self-hosting-a-relay)).
+
+**Sent to `mc-api.io`** (a third-party service with its own privacy policy): the gamertags
+of other players, to download their faces for the menu. Turn this off in
+**Settings → Privacy → Download Player Faces**. Players then show their initial instead.
+Your own face always comes from your skin in game memory.
+
+**Kept on your computer:** settings and the log live in `%LOCALAPPDATA%\BedrockVoiceChat\`.
+Nothing is sent anywhere else, and there is no analytics or tracking.
 
 ## Self-hosting a relay
 
@@ -126,16 +149,30 @@ needs one UDP port. Players point the client at it by editing
 ```powershell
 git clone https://github.com/wimziicals/bedrock-voice-chat.git
 cd bedrock-voice-chat
-dotnet publish BedrockVoiceChat.Client   -c Release -o out
-dotnet publish BedrockVoiceChat.Launcher -c Release -o out
-BedrockVoiceChat.Loader\build.bat
+./tools/package.ps1 -Version 1.0.0-dev
 ```
 
-- If the NativeAOT link step fails to find Visual Studio, add
-  `C:\Program Files (x86)\Microsoft Visual Studio\Installer` (where `vswhere.exe` lives) to
-  your `PATH`.
-- For the release zip, copy `BedrockVoiceChat.Loader\BedrockVoiceChat.Loader.dll` next to
-  the client and launcher in `out`.
+This builds the client, launcher and loader and writes the Windows and Linux zips plus
+`SHA256SUMS.txt` to `dist/`, exactly like the release workflow does.
+
+To build one project on its own, use `dotnet publish BedrockVoiceChat.Client -c Release`
+(or `.Launcher`, `.Relay`), or `BedrockVoiceChat.Loader\build.bat` for the loader. If the
+NativeAOT link step can't find Visual Studio, add
+`C:\Program Files (x86)\Microsoft Visual Studio\Installer` (where `vswhere.exe` lives) to
+your `PATH`.
+
+### Making a release
+
+Push a version tag. GitHub Actions builds the zips and creates a **draft** release with
+them:
+
+```powershell
+git tag v1.0.0-beta.5
+git push origin v1.0.0-beta.5
+```
+
+Check the draft on the Releases page, edit the notes, then publish it. Versions with a
+suffix (like `-beta.5`) are marked as pre-releases.
 
 ### Project layout
 
@@ -145,7 +182,9 @@ BedrockVoiceChat.Loader\build.bat
 | `BedrockVoiceChat.Launcher/` | Windows launcher: finds or starts Minecraft, waits for it, injects the client |
 | `BedrockVoiceChat.Loader/` | Tiny C DLL for third-party injectors. Loads the client from its own folder and calls `Init` |
 | `BedrockVoiceChat.Relay/` | The voice relay server |
-| `docs/` | Relay hosting guide |
+| `docs/` | Linux guide and relay hosting guide |
+| `packaging/` | Readmes that go inside the release zips |
+| `tools/package.ps1` | Builds and packages a release (also used by GitHub Actions) |
 | `tools/re/` | Tools for porting to new Minecraft versions |
 
 ## Porting to a new Minecraft version
@@ -185,6 +224,24 @@ permission from the copyright holder. These permissions are granted case by case
 issue or contact [@wimziicals](https://github.com/wimziicals) to ask. Without that
 permission, GPL-3.0 is the only license you have.
 
+## Code signing policy
+
+Release files are built from this repository's source by
+[GitHub Actions](.github/workflows/release.yml), and each release lists the SHA-256 hash of
+every file.
+
+Releases are **not code-signed yet**. We've applied for free code signing for open-source
+projects from the SignPath Foundation. If it's approved, this section will name the
+signing service and certificate, and releases will be signed from then on.
+
+**Team roles:**
+
+- Committers and reviewers: [@wimziicals](https://github.com/wimziicals)
+- Approvers (who approve each release for signing): [@wimziicals](https://github.com/wimziicals)
+
+Every change from outside the team goes through a reviewed pull request. See the
+[privacy policy](#privacy-policy) for what the software sends over the network.
+
 ## Credits
 
 Built with [Dear ImGui](https://github.com/ocornut/imgui) (through
@@ -192,7 +249,8 @@ Built with [Dear ImGui](https://github.com/ocornut/imgui) (through
 [Hexa.NET.ImGui](https://github.com/HexaEngine/Hexa.NET.ImGui)),
 [Concentus](https://github.com/lostromb/concentus) (Opus),
 [RNNoise](https://github.com/xiph/rnnoise), [SpeexDSP](https://github.com/xiph/speexdsp) and
-[BouncyCastle](https://github.com/bcgit/bc-csharp). Each one is under its own license.
+[BouncyCastle](https://github.com/bcgit/bc-csharp). Fonts are rendered with FreeType. Each
+one is under its own license; see [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 Not affiliated with or endorsed by Mojang Studios or Microsoft. Minecraft is a trademark
 of Mojang Synergies AB.

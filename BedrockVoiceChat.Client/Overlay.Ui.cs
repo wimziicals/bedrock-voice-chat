@@ -1098,6 +1098,11 @@ internal static unsafe partial class Overlay
         Txt(_rx0, y + 5f, "Auto is " + autoK + "x on this screen", CDim);
         y += 14f;
 
+        y = Section(_rx0, y + 4f, cw, "Privacy");
+        y = ToggleRow(y, "Download Player Faces", "##faces", ref _faceDownloads);
+        Txt(_rx0, y + 5f, "Other players' faces come from mc-api.io", CDim);
+        y += 14f;
+
         y = Section(_rx0, y + 4f, cw, "Keys");
         y = KeyRow(y, "Open Menu", "##kopen", 2, _openKeyName);
         y = KeyRow(y, "Mute", "##kmute", 3, _muteKeyName);

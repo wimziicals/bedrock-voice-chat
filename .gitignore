@@ -10,6 +10,7 @@ BedrockVoiceChat.Loader/*.dll
 BedrockVoiceChat.Loader/*.obj
 BedrockVoiceChat.Loader/*.exp
 BedrockVoiceChat.Loader/*.lib
+BedrockVoiceChat.Loader/*.res
 
 # release archives
 *.zip

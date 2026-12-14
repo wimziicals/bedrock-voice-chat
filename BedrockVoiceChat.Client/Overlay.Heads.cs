@@ -23,6 +23,7 @@ internal static unsafe partial class Overlay
     static readonly ConcurrentQueue<HeadEntry> _headUploads = new();
     static HttpClient? _headHttp;
     static HeadEntry? _localHead;
+    static bool _faceDownloads = true;  // other players' faces come from mc-api.io; Settings > Privacy
     static string _localHeadName = "";
 
     static void SetLocalHead(string name, byte[] rgba64)
@@ -45,6 +46,11 @@ internal static unsafe partial class Overlay
         {
             face = lh.Face!;
             return true;
+        }
+        if (!_faceDownloads)
+        {
+            face = Array.Empty<uint>();
+            return false;
         }
         HeadEntry entry = _heads.GetOrAdd(name.ToLowerInvariant(), _ => new HeadEntry { Name = name });
         if (entry.State == 0)

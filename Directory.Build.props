@@ -1,0 +1,11 @@
+<Project>
+  <!-- Shared file metadata for every binary. Release builds pass the version from the git tag:
+       dotnet publish -p:Version=1.0.0-beta.5 -->
+  <PropertyGroup>
+    <Product>Bedrock Voice Chat</Product>
+    <Company>Bedrock Voice Chat</Company>
+    <Copyright>Copyright (C) 2026 Wimziicals. Licensed under GPL-3.0.</Copyright>
+    <Version Condition="'$(Version)' == ''">0.0.0-dev</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>
