@@ -26,8 +26,9 @@ After a Minecraft update, the `health:` line in that log is the most useful thin
 ## Contribution terms
 
 Bedrock Voice Chat is released under the [GNU GPL v3.0](LICENSE). The copyright holder
-also grants separate permissions on request, for example to let another client include
-the mod on terms other than GPL-3.0 (see "License" in the [README](README.md)). Those
+also grants separate permissions on request, free of charge, for example to let another
+client include the mod on terms other than GPL-3.0 (see "License" in the
+[README](README.md)). Those
 permissions need to cover contributed code too, so contributions are accepted on these
 terms.
 

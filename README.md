@@ -221,8 +221,9 @@ You can include Bedrock Voice Chat in a client that is itself released under GPL
 a compatible license), as long as you follow the terms above.
 
 To include it in a closed-source client, or on terms other than GPL-3.0, you need written
-permission from the copyright holder. These permissions are granted case by case. Open an
-issue or contact [@wimziicals](https://github.com/wimziicals) to ask. Without that
+permission from the copyright holder. These permissions are granted case by case and are
+always **free of charge**. Open an issue or contact [@wimziicals](https://github.com/wimziicals)
+to ask. Without that
 permission, GPL-3.0 is the only license you have.
 
 ## Code signing policy
