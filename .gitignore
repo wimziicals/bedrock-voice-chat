@@ -1,0 +1,28 @@
+# build output
+bin/
+obj/
+.vs/
+*.user
+dist/
+
+# loader build output (build.bat)
+BedrockVoiceChat.Loader/*.dll
+BedrockVoiceChat.Loader/*.obj
+BedrockVoiceChat.Loader/*.exp
+BedrockVoiceChat.Loader/*.lib
+
+# release archives
+*.zip
+*.tar.gz
+
+# reverse-engineering scratch (game binaries must never be committed)
+tools/re/ghidra-proj/
+tools/re/ghidra-run.log
+tools/re/bin/
+tools/re/.venv/
+tools/re/out/
+__pycache__/
+
+# secrets
+.env
+.env.*

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BedrockVoiceChat.Client/BedrockVoiceChat.Client.csproj" />
+  <Project Path="BedrockVoiceChat.Launcher/BedrockVoiceChat.Launcher.csproj" />
+  <Project Path="BedrockVoiceChat.Relay/BedrockVoiceChat.Relay.csproj" />
+</Solution>
